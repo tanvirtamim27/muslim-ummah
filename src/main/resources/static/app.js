@@ -1,6 +1,6 @@
 const I18N = {
     bn:{title:"মুসলিম উম্মাহ",nHome:"হোম",nPrayer:"নামাজের সময়",nTasbih:"ডিজিটাল তাসবিহ",nCal:"৩০ দিনের সেহরি-ইফতার",nZakat:"ফিতরা ও যাকাত",nQibla:"কিবলা কম্পাস",
-        district:"জেলা",asr:"আসরের মাযহাব",hanafi:"হানাফি",shafi:"শাফেয়ী",next:"পরবর্তী ওয়াক্ত:",today:"আজকের নামাজের সময়",sehriEnds:"সেহরির শেষ সময়",iftar:"ইফতারের সময়",
+        district:"জেলা",asr:"আসরের মাযহাব",hanafi:"হানাফি",shafi:"শাফেয়ী",next:"পরবর্তী ওয়াক্ত:",now:"এখন চলছে:",noFard:"(ফরজ নামাজের ওয়াক্ত নয়)",today:"আজকের নামাজের সময়",sehriEnds:"সেহরির শেষ সময়",iftar:"ইফতারের সময়",
         loading:"লোড হচ্ছে...",error:"সময় আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",am:"পূর্বাহ্ণ",pm:"অপরাহ্ণ",langBtn:"English",
         p:{Fajr:"ফজর",Sunrise:"সূর্যোদয়",Dhuhr:"যোহর",Asr:"আসর",Maghrib:"মাগরিব",Isha:"এশা"},
         months:["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"],h:"হি.",
@@ -12,7 +12,7 @@ const I18N = {
         kgPrice:"প্রতি কেজি দাম (টাকা)",fKg:"মোট পরিমাণ",fTotal:"মোট ফিতরা",fNote:"হানাফি মতে প্রচলিত পরিমাণ। ইসলামিক ফাউন্ডেশনের ঘোষিত হার দেখে নিন।",
         deg:"উত্তর থেকে {d}°",dist:"কাবা পর্যন্ত প্রায় {k} কিমি",enable:"কম্পাস সেন্সর চালু করুন",ok:"আপনি কিবলামুখী ✓",qNote:"ফোনে সেন্সর চালু করলে কম্পাস ঘুরবে। কাবার চিহ্ন ওপরে এলে আপনি কিবলামুখী।"},
     en:{title:"Muslim Ummah",nHome:"Home",nPrayer:"Prayer times",nTasbih:"Digital Tasbih",nCal:"30-day Sehri & Iftar",nZakat:"Fitra & Zakat",nQibla:"Qibla Compass",
-        district:"District",asr:"Asr method",hanafi:"Hanafi",shafi:"Shafi'i",next:"Next prayer:",today:"Today's prayer times",sehriEnds:"Sehri ends",iftar:"Iftar",
+        district:"District",asr:"Asr method",hanafi:"Hanafi",shafi:"Shafi'i",next:"Next prayer:",now:"Current:",noFard:"(not a fard prayer time)",today:"Today's prayer times",sehriEnds:"Sehri ends",iftar:"Iftar",
         loading:"Loading...",error:"Could not load times. Check your connection.",am:"AM",pm:"PM",langBtn:"বাংলা",
         p:{Fajr:"Fajr",Sunrise:"Sunrise",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha"},
         months:["Muharram","Safar","Rabi' al-awwal","Rabi' al-thani","Jumada al-awwal","Jumada al-thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qi'dah","Dhu al-Hijjah"],h:"AH",
@@ -38,6 +38,7 @@ const ZF=[["zc","zc"],["zg","zg"],["zgp","zgp"],["zs","zs"],["zsp","zsp"],["zb",
 const $=id=>document.getElementById(id);
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let lang=store.get("lang","bn"),districts=[],data=null,calRows=[],calKey="",heading=0,qb=0;
+let busy=false,dataDay="",curKey="";
 let tas=store.get("tasbih2",{idx:0,c:Array(8).fill(0),r:Array(8).fill(0),target:33});
 const t=()=>I18N[lang],loc=()=>lang==="bn"?"bn-BD":"en-GB";
 const num=x=>lang==="bn"?String(x).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):String(x);
@@ -47,6 +48,11 @@ const fmt12=s=>{let[h,m]=s.slice(0,5).split(":").map(Number);const suf=h>=12?t()
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka"}).format(new Date());
 const at=s=>new Date(`${today()}T${s.slice(0,5)}:00+06:00`);
 const cur=()=>districts.find(x=>x.id==$("district").value);
+const TF=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+function clockStr(d){
+    const p=Object.fromEntries(TF.formatToParts(d).map(x=>[x.type,x.value])),h=+p.hour;
+    return`${num(h%12||12)}:${num(p.minute)}:${num(p.second)} ${h>=12?t().pm:t().am}`;
+}
 
 /* ---------- menu & routing ---------- */
 const menu=o=>{document.body.classList.toggle("menu",o);$("menuBtn").setAttribute("aria-expanded",o)};
@@ -60,6 +66,9 @@ function route(){
     if(p==="calendar")loadCal();if(p==="qibla")renderQibla();
 }
 addEventListener("hashchange",route);
+
+/* হোমে "এখন চলছে" লাইন */
+document.querySelector("#home .next").insertAdjacentHTML("beforebegin",`<p class="nowp"><span data-i18n="now"></span> <b id="nowName"></b></p>`);
 
 /* ---------- language ---------- */
 function applyLang(){
@@ -84,34 +93,44 @@ async function loadDistricts(){
 }
 async function loadTimes(){
     const d=cur();if(!d)return;
+    busy=true;dataDay=today();
     $("status").textContent=t().loading;
     try{
         const r=await fetch(`/api/prayer-times?lat=${d.latitude}&lng=${d.longitude}&school=${$("school").value}`);
         if(!r.ok)throw 0;data=await r.json();$("status").textContent="";
         renderTimes();tick();loadCal();renderQibla();
     }catch{$("status").textContent=t().error}
+    finally{busy=false}
 }
-function nextPrayer(){
-    const now=new Date();
-    for(const k of ORDER){const d=at(data.timings[k]);if(d>now)return{k,d}}
-    return{k:"Fajr",d:new Date(at(data.timings.Fajr).getTime()+864e5)};
+/* এখন চলমান ওয়াক্ত (cp) আর পরের ওয়াক্ত (nx) */
+function state(){
+    const now=new Date();let cp=null,nx=null;
+    for(const k of ORDER){const d=at(data.timings[k]);if(d<=now)cp=k;else{nx={k,d};break}}
+    if(!cp)cp="Isha";
+    if(!nx)nx={k:"Fajr",d:new Date(+at(data.timings.Fajr)+864e5)};
+    return{cp,nx};
 }
+function nextPrayer(){return state().nx}
 function renderTimes(){
-    if(!data)return;const n=nextPrayer().k;
-    $("times").innerHTML=ORDER.map(k=>`<li class="${k===n?"on":""}"><span>${t().p[k]}</span><b>${fmt12(data.timings[k])}</b></li>`).join("");
-    $("strip").innerHTML=ORDER.map(k=>`<div class="${k===n?"on":""}"><span>${t().p[k]}</span><b>${fmt12(data.timings[k])}</b></div>`).join("");
+    if(!data)return;
+    const{cp,nx}=state();curKey=cp+nx.k;
+    const cls=k=>k===cp?"on":k===nx.k?"nx":"";
+    $("times").innerHTML=ORDER.map(k=>`<li class="${cls(k)}"><span>${t().p[k]}</span><b>${fmt12(data.timings[k])}</b></li>`).join("");
+    $("strip").innerHTML=ORDER.map(k=>`<div class="${cls(k)}"><span>${t().p[k]}</span><b>${fmt12(data.timings[k])}</b></div>`).join("");
     $("sehri").textContent=fmt12(data.timings.Fajr);$("iftar").textContent=fmt12(data.timings.Maghrib);
     const h=data.date.hijri;$("hijri").textContent=`${num(h.day)} ${t().months[h.month.number-1]} ${num(h.year)} ${t().h}`;
 }
 function tick(){
-    const n=new Date(),tz={timeZone:"Asia/Dhaka"};
-    $("clock").textContent=n.toLocaleTimeString(loc(),{...tz,hour12:true});
-    $("gdate").textContent=n.toLocaleDateString(loc(),{...tz,dateStyle:"full"});
+    const n=new Date();
+    $("clock").textContent=clockStr(n);
+    $("gdate").textContent=n.toLocaleDateString(loc(),{timeZone:"Asia/Dhaka",dateStyle:"full"});
     if(!data)return;
-    const{k,d}=nextPrayer(),s=Math.max(0,Math.floor((d-n)/1000));
-    $("nextName").textContent=t().p[k];
+    if(dataDay&&today()!==dataDay&&!busy){loadTimes();return}
+    const{cp,nx}=state(),s=Math.max(0,Math.floor((nx.d-n)/1000));
+    $("nowName").textContent=t().p[cp]+(cp==="Sunrise"?" "+t().noFard:"");
+    $("nextName").textContent=t().p[nx.k];
     $("countdown").textContent=num(`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`);
-    if(s===0)renderTimes();
+    if(cp+nx.k!==curKey)renderTimes();
 }
 
 /* ---------- tasbih ---------- */
