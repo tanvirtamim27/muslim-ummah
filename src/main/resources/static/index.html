@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muslim Ummah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="home">
+<header class="bar">
+    <button id="menuBtn" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <h1 data-i18n="title"></h1>
+    <button id="langBtn" class="lang"></button>
+</header>
+<div id="scrim"></div>
+<nav id="drawer" aria-label="Menu">
+    <p class="arabic">بسم الله الرحمن الرحيم</p>
+    <a href="#home"><i>🏠</i><span data-i18n="nHome"></span></a>
+    <a href="#prayer"><i>🕌</i><span data-i18n="nPrayer"></span></a>
+    <a href="#tasbih"><i>📿</i><span data-i18n="nTasbih"></span></a>
+    <a href="#calendar"><i>🌙</i><span data-i18n="nCal"></span></a>
+    <a href="#zakat"><i>🧮</i><span data-i18n="nZakat"></span></a>
+    <a href="#qibla"><i>🧭</i><span data-i18n="nQibla"></span></a>
+</nav>
+
+<main>
+    <div class="loc">
+        <label><span data-i18n="district"></span><select id="district"></select></label>
+        <label><span data-i18n="asr"></span>
+            <select id="school"><option value="1" data-i18n="hanafi"></option><option value="0" data-i18n="shafi"></option></select></label>
+        <span id="status" class="status" role="status"></span>
+    </div>
+
+    <section id="home" class="page">
+        <div class="hero">
+            <p id="gdate" class="gdate"></p>
+            <p id="hijri" class="hijri"></p>
+            <p id="clock" class="clock">--:--:--</p>
+            <div class="next box"><span data-i18n="next"></span> <b id="nextName"></b><b id="countdown" class="cd">--:--:--</b></div>
+        </div>
+        <div id="strip" class="strip"></div>
+        <div class="cards">
+            <a class="fc" href="#tasbih"><i>📿</i><span data-i18n="nTasbih"></span></a>
+            <a class="fc" href="#calendar"><i>🌙</i><span data-i18n="nCal"></span></a>
+            <a class="fc" href="#zakat"><i>🧮</i><span data-i18n="nZakat"></span></a>
+            <a class="fc" href="#qibla"><i>🧭</i><span data-i18n="nQibla"></span></a>
+        </div>
+    </section>
+
+    <section id="prayer" class="page" hidden>
+        <h2 class="ph" data-i18n="today"></h2>
+        <ul id="times" class="times box"></ul>
+        <div class="pair">
+            <div class="box"><span data-i18n="sehriEnds"></span><strong id="sehri"></strong></div>
+            <div class="box"><span data-i18n="iftar"></span><strong id="iftar"></strong></div>
+        </div>
+    </section>
+
+    <section id="tasbih" class="page" hidden>
+        <h2 class="ph" data-i18n="nTasbih"></h2>
+        <div id="chips" class="chips"></div>
+        <p id="dAr" class="dAr"></p>
+        <p id="dName" class="dName"></p>
+        <button id="tap" class="tap" aria-label="Count"><span id="count">0</span></button>
+        <div class="stats">
+            <div class="box"><span data-i18n="round"></span><b id="rounds">0</b></div>
+            <div class="box"><span data-i18n="total"></span><b id="total">0</b></div>
+        </div>
+        <div class="trow">
+            <label><span data-i18n="target"></span>
+                <select id="target"><option>33</option><option>99</option><option>100</option><option>500</option><option>1000</option><option>0</option></select></label>
+            <button id="reset" class="ghost" data-i18n="reset"></button>
+        </div>
+    </section>
+
+    <section id="calendar" class="page" hidden>
+        <h2 class="ph" id="calTitle"></h2>
+        <p class="note" data-i18n="calNote"></p>
+        <div class="tw box"><table id="calTbl"></table></div>
+    </section>
+
+    <section id="zakat" class="page" hidden>
+        <div class="tabs"><button class="tab on" data-t="zk" data-i18n="tabZ"></button><button class="tab" data-t="fi" data-i18n="tabF"></button></div>
+        <div id="zk" class="box tabp">
+            <div id="zForm" class="form"></div>
+            <div id="zRes" class="res"></div>
+            <p class="note" data-i18n="zNote"></p>
+        </div>
+        <div id="fi" class="box tabp" hidden>
+            <div class="form">
+                <label><span data-i18n="persons"></span><input id="fn" type="number" min="1" value="1"></label>
+                <label><span data-i18n="grain"></span><select id="fg">
+                    <option value="wheat" data-i18n="wheat"></option><option value="barley" data-i18n="barley"></option>
+                    <option value="dates" data-i18n="dates"></option><option value="raisins" data-i18n="raisins"></option></select></label>
+                <label><span data-i18n="kgPrice"></span><input id="fp" type="number" min="0" step="any"></label>
+            </div>
+            <div id="fRes" class="res"></div>
+            <p class="note" data-i18n="fNote"></p>
+        </div>
+    </section>
+
+    <section id="qibla" class="page" hidden>
+        <h2 class="ph" data-i18n="nQibla"></h2>
+        <div class="compass">
+            <div class="pointer"></div>
+            <svg id="dial" viewBox="0 0 300 300" aria-hidden="true">
+                <circle cx="150" cy="150" r="118" class="ring"/>
+                <g id="ticks"></g>
+                <g class="dl"><text x="150" y="86">N</text><text x="214" y="155">E</text><text x="150" y="226">S</text><text x="86" y="155">W</text></g>
+                <g id="kmark"><line x1="150" y1="150" x2="150" y2="30" class="kl"/><rect x="138" y="4" width="24" height="24" rx="4" class="kb"/><path d="M138 12h24" class="kg"/></g>
+                <circle cx="150" cy="150" r="7" class="hub"/>
+            </svg>
+        </div>
+        <p id="qDeg" class="qdeg"></p>
+        <p id="qDist" class="qdist"></p>
+        <p id="qOk" class="qok"></p>
+        <button id="qBtn" class="ghost" data-i18n="enable"></button>
+        <p class="note" data-i18n="qNote"></p>
+    </section>
+</main>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>
