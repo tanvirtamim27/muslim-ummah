@@ -2,24 +2,26 @@
     const TX={
         bn:{nDua:"দোয়া ও আযকার",nHijri:"হিজরি ক্যালেন্ডার",xIsh:"ইশরাকের শুরু",xCha:"চাশতের শুরু",xTah:"তাহাজ্জুদের শুরু (শেষ তৃতীয়াংশ)",xMk:"মাকরুহ (নামাজ নিষিদ্ধ)",
             mkNow:"⚠ এখন মাকরুহ সময়, নফল নামাজ পড়বেন না",xNote:"ইশরাক, চাশত ও মাকরুহ সময় আনুমানিক হিসাব।",
-            c_wudu:"উযূ",c_azan:"আজান ও ইকামত",c_food:"খাবার",c_sleep:"ঘুম",c_wc:"বাথরুম",c_travel:"সফর",c_daily:"সকাল-সন্ধ্যা",c_roza:"রোজা",
+            c_wudu:"উযূ",c_azan:"আজান ও ইকামত",c_namaz:"নামাজের দু‘আ",c_food:"খাবার",c_sleep:"ঘুম",c_wc:"বাথরুম",c_travel:"সফর",c_daily:"সকাল-সন্ধ্যা",c_roza:"রোজা",
             evNewYear:"হিজরি নববর্ষ",evAshura:"আশুরা",evMilad:"ঈদে মিলাদুন্নবী",evMiraj:"শবে মেরাজ",evBarat:"শবে বরাত",evRamadan:"রমজান শুরু",evQadr:"শবে কদর",evFitr:"ঈদুল ফিতর",evArafah:"আরাফার দিন",evAdha:"ঈদুল আযহা",
             pron:"উচ্চারণ",
             hYear:"হিজরি {y} সাল",hPrev:"‹ আগের বছর",hNext:"পরের বছর ›",wd:["রবি","সোম","মঙ্গল","বুধ","বৃহ","শুক্র","শনি"],
             hNote:"বাংলাদেশে চাঁদ দেখার ওপর নির্ভর করে তারিখ ১ দিন এদিক-ওদিক হতে পারে। শবে বরাত, মেরাজ ও কদরের রাত আগের সন্ধ্যায় শুরু হয়।",
-            custom:"নিজের জিকির",customPh:"এখানে আপনার নিজের জিকির বা দু‘আ লিখুন...",customHint:"উপরের বক্সে নিজের জিকির লিখুন, তারপর গণনা শুরু করুন।"},
+            custom:"নিজের জিকির",customPh:"এখানে আপনার নিজের জিকির বা দু‘আ লিখুন...",customHint:"উপরের বক্সে নিজের জিকির লিখুন, তারপর গণনা শুরু করুন।",
+            total:"চক্র পূর্ণ হতে বাকি",resetAsk:"এই জিকিরের গণনা ০ থেকে শুরু করবেন?"},
         en:{nDua:"Duas & Azkar",nHijri:"Hijri Calendar",xIsh:"Ishraq begins",xCha:"Chasht (Duha) begins",xTah:"Tahajjud (last third of night)",xMk:"Makruh (no prayer)",
             mkNow:"⚠ Makruh time now, avoid voluntary prayer",xNote:"Ishraq, Chasht and Makruh times are approximate.",
-            c_wudu:"Wudu",c_azan:"Adhan & Iqama",c_food:"Food",c_sleep:"Sleep",c_wc:"Bathroom",c_travel:"Travel",c_daily:"Morning & Evening",c_roza:"Fasting",
+            c_wudu:"Wudu",c_azan:"Adhan & Iqama",c_namaz:"Prayer duas",c_food:"Food",c_sleep:"Sleep",c_wc:"Bathroom",c_travel:"Travel",c_daily:"Morning & Evening",c_roza:"Fasting",
             evNewYear:"Islamic New Year",evAshura:"Ashura",evMilad:"Eid-e-Miladunnabi",evMiraj:"Shab-e-Miraj",evBarat:"Shab-e-Barat",evRamadan:"Ramadan begins",evQadr:"Shab-e-Qadr",evFitr:"Eid ul-Fitr",evArafah:"Day of Arafah",evAdha:"Eid ul-Adha",
             pron:"Pronunciation",
             hYear:"Hijri year {y} AH",hPrev:"‹ Previous year",hNext:"Next year ›",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
             hNote:"In Bangladesh dates may shift by a day depending on moon sighting. The nights of Barat, Miraj and Qadr begin the evening before.",
-            custom:"My own dhikr",customPh:"Type your own dhikr or dua here...",customHint:"Type your own dhikr in the box above, then start counting."}};
+            custom:"My own dhikr",customPh:"Type your own dhikr or dua here...",customHint:"Type your own dhikr in the box above, then start counting.",
+            total:"Left to finish this round",resetAsk:"Start counting this dhikr again from 0?"}};
     Object.assign(I18N.bn,TX.bn);Object.assign(I18N.en,TX.en);
     PAGES.push("dua","hcal");
 
-    const CATS=["wudu","azan","food","sleep","wc","travel","daily","roza"];
+    const CATS=["wudu","azan","namaz","food","sleep","wc","travel","daily","roza"];
     /* c=বিভাগ, a=আরবি, p=[বাংলা উচ্চারণ, ইংরেজি উচ্চারণ], b=[বাংলা শিরোনাম, বাংলা অর্থ], e=[English title, English meaning] */
     const D=[
         {c:"wudu",a:"بِسْمِ اللّٰهِ",
@@ -41,6 +43,14 @@
             p:["লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ","La hawla wa la quwwata illa billah"],
             b:["আজান ও ইকামতের জবাব","মুয়াজ্জিন যা বলে তা-ই বলুন। ‘হাইয়া ‘আলাস সালাহ’ ও ‘হাইয়া ‘আলাল ফালাহ’ এর জবাবে বলুন: আল্লাহর সাহায্য ছাড়া কোনো উপায় ও শক্তি নেই।"],
             e:["Replying to Adhan & Iqama","Repeat what the muadhin says. For “Hayya ‘alas-salah / alal-falah” say: There is no power or might except with Allah."]},
+        {c:"namaz",a:"اللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+            p:["আল্লা-হুম্মা ইন্না- নাসতা‘ঈনুকা, ওয়া নাসতাগফিরুকা, ওয়া নু’মিনু বিকা, ওয়া নাতাওয়াক্কালু ‘আলাইকা, ওয়া নুসনী ‘আলাইকাল খাইর, ওয়া নাশকুরুকা, ওয়া লা- নাকফুরুকা, ওয়া নাখলা‘উ ওয়া নাতরুকু মান ইয়াফজুরুক। আল্লা-হুম্মা ইয়্যা-কা না‘বুদু, ওয়া লাকা নুসাল্লী ওয়া নাসজুদু, ওয়া ইলাইকা নাস‘আ- ওয়া নাহফিদু, ওয়া নারজূ রাহমাতাকা, ওয়া নাখশা- ‘আযা-বাকা, ইন্না ‘আযা-বাকা বিল কুফ্ফা-রি মুলহিক্ব।","Allahumma inna nasta'inuka wa nastaghfiruka wa nu'minu bika wa natawakkalu 'alayka wa nuthni 'alaykal-khayr, wa nashkuruka wa la nakfuruka wa nakhla'u wa natruku man yafjuruk. Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilayka nas'a wa nahfidu wa narju rahmataka wa nakhsha 'adhabaka inna 'adhabaka bil-kuffari mulhiq."],
+            b:["দু‘আ কুনূত (বিতর নামাজের তৃতীয় রাকাতে, হানাফি মতে)","হে আল্লাহ! আমরা আপনার কাছে সাহায্য চাই, আপনার কাছে ক্ষমা চাই, আপনার প্রতি ঈমান আনি, আপনার ওপর ভরসা করি এবং উত্তমভাবে আপনার প্রশংসা করি। আমরা আপনার শুকরিয়া আদায় করি, আপনার অকৃতজ্ঞ হই না। যে আপনার অবাধ্য হয় তাকে আমরা বর্জন ও পরিত্যাগ করি। হে আল্লাহ! আমরা আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই ধাবিত হই ও দ্রুত অগ্রসর হই। আমরা আপনার রহমতের আশা করি এবং আপনার আযাবকে ভয় করি। নিশ্চয়ই আপনার আযাব কাফিরদের ওপর পতিত হবে।"],
+            e:["Dua Qunut (3rd rakat of Witr, Hanafi)","O Allah, we seek Your help and Your forgiveness, we believe in You, rely on You and praise You with all good. We thank You and are not ungrateful, and we abandon and leave whoever disobeys You. O Allah, You alone we worship, for You we pray and prostrate, to You we hasten and strive; we hope for Your mercy and fear Your punishment. Indeed Your punishment will overtake the disbelievers."]},
+        {c:"namaz",a:"اللّٰهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+            p:["আল্লা-হুম্মা ইন্নী যালামতু নাফসী যুলমান কাসীরান ওয়া লা- ইয়াগফিরুয যুনূবা ইল্লা- আনতা ফাগফির লী মাগফিরাতাম মিন ‘ইনদিকা ওয়ারহামনী ইন্নাকা আনতাল গাফূরুর রাহীম","Allahumma inni zalamtu nafsi zulman kathiran wa la yaghfirudh-dhunuba illa anta faghfir li maghfiratan min 'indika warhamni innaka antal-Ghafurur-Rahim"],
+            b:["দু‘আ মাসূরা (শেষ বৈঠকে দুরূদের পর)","হে আল্লাহ! আমি নিজের ওপর অনেক জুলুম করেছি, আর আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। অতএব আপনার পক্ষ থেকে আমাকে ক্ষমা করুন এবং আমার প্রতি দয়া করুন। নিশ্চয়ই আপনি ক্ষমাশীল, পরম দয়ালু।"],
+            e:["Dua Masura (final sitting, after Durood)","O Allah, I have wronged myself greatly, and none forgives sins except You. So forgive me with forgiveness from You and have mercy on me. Indeed You are the Forgiving, the Merciful."]},
         {c:"food",a:"بِسْمِ اللّٰهِ",
             p:["বিসমিল্লাহ","Bismillah"],
             b:["খাওয়ার শুরুতে","আল্লাহর নামে (শুরু করছি)।"],e:["Before eating","In the name of Allah."]},
@@ -151,7 +161,6 @@
     const hp=ms=>{const o={};HF.formatToParts(new Date(ms)).forEach(x=>{if(x.type==="day"||x.type==="month"||x.type==="year")o[x.type]=+x.value});return o};
     const noon=s=>Date.parse(s+"T12:00:00Z");
     let hy=null,hoff=null;
-    /* হোমের হিজরি তারিখের সাথে মিলিয়ে দিন-সমন্বয় বের করা */
     function offset(){
         if(!data)return 0;
         const h=data.date.hijri,b=noon(today());
@@ -183,22 +192,43 @@
     $("hPrev").onclick=()=>{if(hy!==null){hy--;hij()}};
     $("hNext").onclick=()=>{if(hy!==null){hy++;hij()}};
 
-    /* তাসবিহ: ৮টি জিকিরের সাথে নিজের লেখা জিকির */
+    /* ===== তাসবিহ: গণনা থামে না, ব্রাউজার বন্ধ করে খুললেও থাকে; শুধু রিসেট চাপলে ০ থেকে শুরু ===== */
     const CU=8;
     DH.push({ar:"",bn:"",en:""});
-    ["c","r"].forEach(k=>{while(tas[k].length<=CU)tas[k].push(0)});
+    {
+        const saved=store.get("tasbih3",null);
+        if(saved)tas={idx:saved.idx||0,c:saved.c,target:saved.target??33};
+        else tas={idx:tas.idx||0,c:tas.c.map((x,i)=>x+((tas.r&&tas.r[i])||0)*tas.target),target:tas.target};
+        while(tas.c.length<=CU)tas.c.push(0);
+    }
+    const saveT3=()=>store.set("tasbih3",{idx:tas.idx,c:tas.c,target:tas.target});
+    saveT3();
     let cust=store.get("tasbihCustom","");
     $("chips").insertAdjacentHTML("afterend",`<div id="cBox" class="cbox" hidden><textarea id="cText" rows="2" maxlength="300"></textarea></div>`);
     renderTasbih=()=>{
-        const c=tas.idx===CU;
-        $("chips").innerHTML=DH.map((x,i)=>`<button class="${i===tas.idx?"on":""}" data-i="${i}">${i===CU?"✍️ "+t().custom:x[lang]}</button>`).join("");
-        $("cBox").hidden=!c;
+        const i=tas.idx,c=tas.c[i],cu=i===CU,tg=tas.target;
+        $("chips").innerHTML=DH.map((x,k)=>`<button class="${k===i?"on":""}" data-i="${k}">${k===CU?"✍️ "+t().custom:x[lang]}</button>`).join("");
+        $("cBox").hidden=!cu;
         const ta=$("cText");ta.placeholder=t().customPh;if(document.activeElement!==ta)ta.value=cust;
-        const da=$("dAr");da.classList.toggle("cu",c);
-        da.textContent=c?cust:DH[tas.idx].ar;
-        $("dName").textContent=c?(cust?"":t().customHint):DH[tas.idx][lang];
-        $("count").textContent=num(tas.c[tas.idx]);$("rounds").textContent=num(tas.r[tas.idx]);
-        $("total").textContent=num(tas.r[tas.idx]*tas.target+tas.c[tas.idx]);$("target").value=tas.target;
+        const da=$("dAr");da.classList.toggle("cu",cu);
+        da.textContent=cu?cust:DH[i].ar;
+        $("dName").textContent=cu?(cust?"":t().customHint):DH[i][lang];
+        $("count").textContent=num(c);
+        $("rounds").textContent=num(tg>0?Math.floor(c/tg):0);
+        $("total").textContent=tg>0?num(c>0&&c%tg===0?0:tg-c%tg):"—";
+        $("target").value=tg;
+    };
+    $("tap").onclick=()=>{
+        const i=tas.idx;tas.c[i]++;
+        const c=tas.c[i];
+        navigator.vibrate?.(tas.target>0&&c%tas.target===0?[120,60,120]:15);
+        saveT3();renderTasbih();
+    };
+    $("chips").onclick=e=>{const b=e.target.closest("button");if(b){tas.idx=+b.dataset.i;saveT3();renderTasbih()}};
+    $("target").onchange=e=>{tas.target=+e.target.value;saveT3();renderTasbih()};
+    $("reset").onclick=()=>{
+        if(tas.c[tas.idx]>0&&!confirm(t().resetAsk))return;
+        tas.c[tas.idx]=0;saveT3();renderTasbih();
     };
     $("cText").addEventListener("input",e=>{
         cust=e.target.value;store.set("tasbihCustom",cust);
